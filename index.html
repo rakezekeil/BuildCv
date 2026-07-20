@@ -388,6 +388,7 @@
     </div>
     <button class="btn btn-ghost" onclick="resetAll()" data-i18n="reset">🗑 សម្អាត</button>
     <button class="btn btn-white" onclick="window.print()" data-i18n="download">⬇ ទាញយក PDF</button>
+    <button class="btn btn-ghost" onclick="exportDocx()" data-i18n="word">📝 Word (.docx)</button>
   </header>
 
   <div class="wrap">
@@ -495,6 +496,9 @@
     </div>
   </div>
 
+  <!-- docx library for Word export (loaded from CDN; requires internet in the browser) -->
+  <script src="https://unpkg.com/docx@8.2.2"></script>
+
   <!-- ===== CROP MODAL ===== -->
   <div id="cropModal" class="modal no-print">
     <div class="modal-box">
@@ -542,6 +546,8 @@ const I18N = {
     adjust:"កែ/កាត់រូប", removePhoto:"🗑 ដករូបចេញ", adjustPhoto:"កែ/កាត់រូបថត",
     zoom:"ពង្រីក / បង្រួម (Zoom)", cropHint:"👆 អូសរូបដើម្បីផ្លាស់ទី · ប្រើ slider ដើម្បីពង្រីក/បង្រួម",
     resetCrop:"↺ កំណត់ឡើងវិញ", cancel:"បោះបង់", apply:"✓ អនុវត្ត", noPhoto:"សូមបង្ហោះរូបជាមុនសិន។",
+    word:"📝 Word (.docx)", docxLoading:"កំពុងផ្ទុក... សូមរង់ចាំ ឬព្យាយាមម្តងទៀត",
+    docxFail:"មិនអាចបង្កើត Word បានទេ។ សូមពិនិត្យការភ្ជាប់អ៊ីនធឺណិត រួចព្យាយាមម្តងទៀត។",
   },
   en:{
     appTitle:"Khmer–English CV Builder", reset:"🗑 Reset", download:"⬇ Download PDF",
@@ -564,6 +570,8 @@ const I18N = {
     adjust:"Adjust / Crop", removePhoto:"🗑 Remove photo", adjustPhoto:"Adjust / Crop photo",
     zoom:"Zoom", cropHint:"👆 Drag the photo to reposition · use the slider to zoom in/out",
     resetCrop:"↺ Reset", cancel:"Cancel", apply:"✓ Apply", noPhoto:"Please upload a photo first.",
+    word:"📝 Word (.docx)", docxLoading:"Loading… please wait or try again",
+    docxFail:"Could not create the Word file. Please check your internet connection and try again.",
   }
 };
 
@@ -1175,6 +1183,107 @@ function setLang(l){
 /* ============================================================
    Zoom & reset
 ============================================================ */
+/* ============================================================
+   Export to Word (.docx)
+============================================================ */
+function _hex(c){ return (c||'#6366f1').replace('#',''); }
+function _lines(text){ return (text||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.replace(/^[-•*]\s*/,'')); }
+async function exportDocx(){
+  if(!window.docx || !window.docx.Packer){ alert(t('docxLoading')); return; }
+  try{
+    const {Document,Packer,Paragraph,TextRun,AlignmentType,BorderStyle,TabStopType,TabStopPosition,ImageRun} = docx;
+    const A = _hex(data.accent);
+    const ch = [];
+
+    // Photo (optional, embedded)
+    if(data.photo && ImageRun){
+      try{
+        const res = await fetch(data.photo);
+        const buf = new Uint8Array(await res.arrayBuffer());
+        ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:120},children:[
+          new ImageRun({data:buf, transformation:{width:110,height:110}})
+        ]}));
+      }catch(e){ /* skip photo if it fails */ }
+    }
+
+    // Name
+    ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:20},children:[
+      new TextRun({text:data.fullName||'',bold:true,size:52,color:A})
+    ]}));
+    // Role
+    if(data.jobTitle) ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:60},children:[
+      new TextRun({text:data.jobTitle,size:26,color:'555555'})
+    ]}));
+    // Contact
+    const c=[]; if(data.email)c.push(data.email); if(data.phone)c.push(data.phone);
+    if(data.address)c.push(data.address); if(data.website)c.push(data.website);
+    if(c.length) ch.push(new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:160},children:[
+      new TextRun({text:c.join('   •   '),size:20,color:'666666'})
+    ]}));
+
+    function section(title){
+      ch.push(new Paragraph({
+        spacing:{before:180,after:90},
+        border:{bottom:{color:A,space:3,style:BorderStyle.SINGLE,size:14}},
+        children:[new TextRun({text:title.toUpperCase(),bold:true,size:24,color:A})]
+      }));
+    }
+
+    // Summary
+    if(data.summary){ section(t('sec_summary'));
+      _lines(data.summary).forEach(l=>ch.push(new Paragraph({spacing:{after:60},children:[new TextRun({text:l,size:22})]})));
+    }
+    // Experience
+    if(data.exp.some(e=>e.role||e.company||e.desc)){ section(t('sec_exp'));
+      data.exp.filter(e=>e.role||e.company||e.desc).forEach(e=>{
+        const runs=[new TextRun({text:e.role||'',bold:true,size:23})];
+        if(e.company) runs.push(new TextRun({text:'  —  '+e.company,size:22,color:'444444'}));
+        if(e.date) runs.push(new TextRun({text:'\t'+e.date,size:20,color:'888888'}));
+        ch.push(new Paragraph({spacing:{before:90,after:20},tabStops:[{type:TabStopType.RIGHT,position:TabStopPosition.MAX}],children:runs}));
+        _lines(e.desc).forEach(l=>ch.push(new Paragraph({bullet:{level:0},spacing:{after:20},children:[new TextRun({text:l,size:21})]})));
+      });
+    }
+    // Education
+    if(data.edu.some(e=>e.degree||e.school||e.desc)){ section(t('sec_edu'));
+      data.edu.filter(e=>e.degree||e.school||e.desc).forEach(e=>{
+        const runs=[new TextRun({text:e.degree||'',bold:true,size:23})];
+        if(e.school) runs.push(new TextRun({text:'  —  '+e.school,size:22,color:'444444'}));
+        if(e.date) runs.push(new TextRun({text:'\t'+e.date,size:20,color:'888888'}));
+        ch.push(new Paragraph({spacing:{before:90,after:20},tabStops:[{type:TabStopType.RIGHT,position:TabStopPosition.MAX}],children:runs}));
+        _lines(e.desc).forEach(l=>ch.push(new Paragraph({bullet:{level:0},spacing:{after:20},children:[new TextRun({text:l,size:21})]})));
+      });
+    }
+    // Skills
+    if(data.skills.some(s=>s.name)){ section(t('sec_skills'));
+      ch.push(new Paragraph({spacing:{after:60},children:[new TextRun({
+        text:data.skills.filter(s=>s.name).map(s=>`${s.name} (${s.level||0}%)`).join('    •    '),size:21})]}));
+    }
+    // Languages
+    if(data.langs.some(l=>l.name)){ section(t('sec_langs'));
+      ch.push(new Paragraph({spacing:{after:60},children:[new TextRun({
+        text:data.langs.filter(l=>l.name).map(l=>l.name+(l.level?' — '+l.level:'')).join('    •    '),size:21})]}));
+    }
+    // Interests
+    if(data.interests){ section(t('sec_interests'));
+      _lines(data.interests).forEach(l=>ch.push(new Paragraph({spacing:{after:40},children:[new TextRun({text:l,size:21})]})));
+    }
+
+    const doc = new Document({
+      styles:{default:{document:{run:{font:'Calibri'}}}},
+      sections:[{properties:{page:{margin:{top:720,bottom:720,left:900,right:900}}},children:ch}]
+    });
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href=url; a.download=((data.fullName||'CV').trim().replace(/\s+/g,'_'))+'.docx';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }catch(err){
+    console.error(err);
+    alert(t('docxFail'));
+  }
+}
+
 function zoom(d){
   zoomPct=Math.max(50,Math.min(140, zoomPct+d));
   $("#paper").style.transform=`scale(${zoomPct/100})`;
@@ -1196,5 +1305,5 @@ renderSwatches();
 renderExp(); renderEdu(); renderSkills(); renderLangs();
 renderCV();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1de92ce48d53dab',t:'MTc4NDUxNDkzNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1deb1a5ad90fd9f',t:'MTc4NDUxNjE5OQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
