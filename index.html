@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CV Builder · កម្មវិធីបង្កើត CV ខ្មែរ-អង់គ្លេស</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&family=Battambang:wght@300;400;700;900&family=Moul&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --km-font: 'Kantumruy Pro','Battambang','Khmer OS System','Khmer OS','Noto Sans Khmer', sans-serif;
+    --en-font: 'Inter','Poppins', system-ui, sans-serif;
+    --accent: #6366f1;
+    --accent-2: #4338ca;
+    --bg: #f4f5fb;
+    --panel: #ffffff;
+    --ink: #1f2333;
+    --muted: #6b7186;
+    --line: #e6e8f2;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(31,35,51,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--km-font);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.lang-en{font-family:var(--en-font)}
+  a{color:inherit}
+  button{font-family:inherit}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:60;
+    display:flex;align-items:center;gap:14px;
+    padding:12px 22px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#fff;box-shadow:var(--shadow);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.2px}
+  .brand .logo{
+    width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.18);
+    display:grid;place-items:center;font-size:20px;backdrop-filter:blur(4px);
+  }
+  .topbar .spacer{flex:1}
+  .lang-switch{
+    display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:4px;gap:2px;
+  }
+  .lang-switch button{
+    border:0;background:transparent;color:#e9e9ff;font-weight:700;font-size:14px;
+    padding:7px 16px;border-radius:999px;cursor:pointer;transition:.2s;
+  }
+  .lang-switch button.active{background:#fff;color:var(--accent-2)}
+  .btn{
+    border:0;cursor:pointer;font-weight:700;border-radius:11px;padding:10px 18px;font-size:14px;
+    transition:transform .12s, box-shadow .2s, background .2s;
+  }
+  .btn:active{transform:translateY(1px) scale(.99)}
+  .btn-white{background:#fff;color:var(--accent-2)}
+  .btn-white:hover{box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .btn-ghost{background:rgba(255,255,255,.14);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.26)}
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    display:grid;grid-template-columns:440px 1fr;gap:22px;
+    max-width:1500px;margin:0 auto;padding:22px;
+    align-items:start;
+  }
+  @media(max-width:1080px){.wrap{grid-template-columns:1fr}}
+
+  .panel{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .panel + .panel{margin-top:18px}
+  .panel-head{
+    display:flex;align-items:center;gap:10px;
+    padding:16px 20px;border-bottom:1px solid var(--line);
+    font-weight:800;font-size:16px;
+  }
+  .panel-head .ic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 12%, white);
+    display:grid;place-items:center;color:var(--accent-2);font-size:15px}
+  .panel-body{padding:18px 20px}
+
+  /* ---------- Forms ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.grid2{grid-template-columns:1fr}}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 5px 2px;text-transform:uppercase;letter-spacing:.3px}
+  input,textarea,select{
+    width:100%;font-family:inherit;font-size:14px;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fbfbfe;
+    transition:border .18s, box-shadow .18s;
+  }
+  textarea{resize:vertical;min-height:76px}
+  input:focus,textarea:focus,select:focus{
+    outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%, white);background:#fff;
+  }
+  .field{margin-bottom:13px}
+  .row-item{
+    border:1px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:14px;
+    background:#fcfcff;position:relative;
+  }
+  .row-item .del{
+    position:absolute;top:10px;right:10px;border:0;background:#fee2e2;color:#dc2626;
+    width:28px;height:28px;border-radius:8px;cursor:pointer;font-weight:800;font-size:15px;
+    display:grid;place-items:center;transition:.15s;
+  }
+  .row-item .del:hover{background:#fecaca}
+  .add-btn{
+    width:100%;border:1.5px dashed var(--accent);background:color-mix(in srgb,var(--accent) 7%, white);
+    color:var(--accent-2);font-weight:700;border-radius:11px;padding:11px;cursor:pointer;font-size:14px;
+    transition:.15s;
+  }
+  .add-btn:hover{background:color-mix(in srgb,var(--accent) 14%, white)}
+
+  /* ---------- Template & theme selectors ---------- */
+  .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+  .tpl-card{
+    border:2px solid var(--line);border-radius:12px;cursor:pointer;overflow:hidden;
+    background:#fff;transition:.18s;position:relative;
+  }
+  .tpl-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(31,35,51,.12)}
+  .tpl-card.active{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%, white)}
+  .tpl-thumb{height:118px;width:100%;display:block}
+  .tpl-name{text-align:center;font-size:12.5px;font-weight:700;padding:7px 4px;border-top:1px solid var(--line)}
+  .tpl-card.active .tpl-name{color:var(--accent-2)}
+
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .swatch{
+    width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid #fff;
+    box-shadow:0 0 0 1.5px var(--line);transition:.15s;
+  }
+  .swatch:hover{transform:scale(1.12)}
+  .swatch.active{box-shadow:0 0 0 3px var(--accent);transform:scale(1.12)}
+
+  /* ---------- Preview area ---------- */
+  .preview-wrap{position:sticky;top:76px}
+  .preview-toolbar{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;
+  }
+  .preview-toolbar .tag{font-size:12px;color:var(--muted);font-weight:600}
+  .zoom-group{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px}
+  .zoom-group button{border:0;background:#f2f3fb;width:30px;height:30px;border-radius:8px;cursor:pointer;font-weight:800;color:var(--ink)}
+  .zoom-group span{min-width:46px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+
+  .paper-stage{
+    overflow:auto;max-height:calc(100vh - 150px);
+    background:
+      linear-gradient(45deg,#eceef7 25%,transparent 25%),
+      linear-gradient(-45deg,#eceef7 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#eceef7 75%),
+      linear-gradient(-45deg,transparent 75%,#eceef7 75%);
+    background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;
+    border-radius:var(--radius);padding:26px;display:flex;justify-content:center;
+  }
+  .paper{
+    width:794px;min-height:1123px;background:#fff;flex:0 0 auto;
+    box-shadow:0 14px 44px rgba(31,35,51,.18);transform-origin:top center;
+    transition:transform .2s;
+  }
+
+  /* ---------- CV templates (shared) ---------- */
+  .cv{width:100%;min-height:1123px;color:#222;font-size:13.5px;position:relative;overflow:hidden}
+  .cv h1,.cv h2,.cv h3,.cv h4{margin:0}
+  .cv .sec{margin-bottom:18px}
+  .cv .sec-title{
+    font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px;
+    margin-bottom:11px;display:flex;align-items:center;gap:9px;
+  }
+  .cv .item{margin-bottom:13px}
+  .cv .item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .cv .item-role{font-weight:700;font-size:14px}
+  .cv .item-org{color:#555;font-weight:600;font-size:13px}
+  .cv .item-date{color:#777;font-size:12px;font-weight:600;white-space:nowrap}
+  .cv .item-desc{color:#444;margin-top:4px;font-size:13px;white-space:pre-line}
+  .cv ul.bullets{margin:5px 0 0;padding-left:18px}
+  .cv ul.bullets li{margin-bottom:3px;color:#444}
+  .cv .contact-line{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px}
+  .cv .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .cv .chip{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600}
+  .cv .barskill{margin-bottom:8px}
+  .cv .barskill .bt{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px}
+  .cv .bartrack{height:7px;border-radius:99px;background:#e9ebf3;overflow:hidden}
+  .cv .barfill{height:100%;border-radius:99px}
+  .cv .avatar{width:110px;height:110px;border-radius:50%;background:#eef;overflow:hidden;position:relative;display:block}
+  .cv .avatar-img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;pointer-events:none}
+  .cv .initials{display:grid;place-items:center;font-weight:800;font-size:34px}
+  .cv .photo-wrap{flex:0 0 auto}
+
+  /* ---------- Crop modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(20,22,35,.6);backdrop-filter:blur(3px);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:18px;padding:22px;width:380px;max-width:100%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  .modal-head{font-weight:800;font-size:17px;margin-bottom:16px}
+  .crop-stage{width:260px;height:260px;border-radius:50%;overflow:hidden;margin:0 auto 18px;background:#eef;position:relative;cursor:grab;touch-action:none;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--line)}
+  .crop-stage:active{cursor:grabbing}
+  .crop-stage img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center center;pointer-events:none;user-select:none}
+  .crop-stage .grid-line{position:absolute;background:rgba(255,255,255,.35)}
+  .modal-actions{display:flex;align-items:center;gap:10px;margin-top:16px}
+  .btn.apply{background:var(--accent);color:#fff}
+  .btn.cancel{background:#f2f3fb;color:var(--ink)}
+  .btn.ghost2{background:#f2f3fb;color:var(--muted)}
+  input[type=range]{accent-color:var(--accent)}
+  .cv .tag-line{font-size:13px;font-weight:600;opacity:.9}
+
+  /* Template: Modern (sidebar) */
+  .t-modern{display:grid;grid-template-columns:270px 1fr;min-height:1123px}
+  .t-modern .side{background:var(--cvar);color:#fff;padding:30px 24px}
+  .t-modern .side .avatar,.t-modern .side .initials{width:130px;height:130px;border:4px solid rgba(255,255,255,.5)}
+  .t-modern .side .initials{background:rgba(255,255,255,.16);border-radius:50%}
+  .t-modern .side h2{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;margin:22px 0 10px;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:6px}
+  .t-modern .side .contact-line{flex-direction:column;gap:8px}
+  .t-modern .side .chip{background:rgba(255,255,255,.16);color:#fff}
+  .t-modern .side .bartrack{background:rgba(255,255,255,.25)}
+  .t-modern .side .barfill{background:#fff}
+  .t-modern .main{padding:34px 34px}
+  .t-modern .main .name{font-size:34px;font-weight:800;line-height:1.1}
+  .t-modern .main .role{color:var(--cvar);font-weight:700;font-size:16px;margin-top:2px}
+  .t-modern .main .sec-title{color:var(--cvar)}
+  .t-modern .main .sec-title::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--cvar) 25%, white)}
+
+  /* Template: Classic (centered serif) */
+  .t-classic{padding:44px 52px;font-family:var(--en-font)}
+  body.lang-km .t-classic{font-family:var(--km-font)}
+  .t-classic .head{text-align:center;border-bottom:3px double var(--cvar);padding-bottom:16px;margin-bottom:20px}
+  .t-classic .head .name{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;letter-spacing:1px}
+  body.lang-km .t-classic .head .name{font-family:'Moul','Kantumruy Pro',serif;font-size:30px}
+  .t-classic .head .role{color:var(--cvar);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:13px;margin-top:6px}
+  .t-classic .head .contact-line{justify-content:center;margin-top:10px;color:#555}
+  .t-classic .sec-title{color:var(--cvar);border-bottom:1.5px solid color-mix(in srgb,var(--cvar) 30%, white);padding-bottom:5px;letter-spacing:2px}
+  .t-classic .avatar,.t-classic .initials{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;border:3px solid var(--cvar)}
+  .t-classic .initials{background:color-mix(in srgb,var(--cvar) 12%, white);color:var(--cvar)}
+
+  /* Template: Creative (bold header) */
+  .t-creative .head{background:var(--cvar);color:#fff;padding:34px 40px;display:flex;gap:24px;align-items:center}
+  .t-creative .head .avatar,.t-creative .head .initials{width:120px;height:120px;border-radius:22px;border:4px solid rgba(255,255,255,.55)}
+  .t-creative .head .initials{background:rgba(255,255,255,.2)}
+  .t-creative .head .name{font-size:34px;font-weight:800}
+  .t-creative .head .role{font-size:16px;font-weight:600;opacity:.92;margin-top:3px}
+  .t-creative .head .contact-line{margin-top:12px;color:#fff;opacity:.95}
+  .t-creative .body{display:grid;grid-template-columns:1.6fr 1fr;gap:0}
+  .t-creative .body .col{padding:28px 32px}
+  .t-creative .body .col.right{background:#f6f7fc;border-left:1px solid #eceef5}
+  .t-creative .sec-title{color:var(--cvar)}
+  .t-creative .sec-title .num{background:var(--cvar);color:#fff;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px}
+  .t-creative .chip{background:color-mix(in srgb,var(--cvar) 12%, white);color:var(--cvar)}
+
+  /* Template: Minimal (clean one-column) */
+  .t-minimal{padding:46px 54px}
+  .t-minimal .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid #111;padding-bottom:16px;margin-bottom:22px}
+  .t-minimal .head .name{font-size:36px;font-weight:800;letter-spacing:-.5px}
+  .t-minimal .head .role{color:var(--cvar);font-weight:700;font-size:15px;margin-top:2px}
+  .t-minimal .head .contact-line{justify-content:flex-end;color:#555;text-align:right}
+  .t-minimal .sec-title{color:#111;letter-spacing:3px}
+  .t-minimal .sec-title .dot{color:var(--cvar);font-size:20px;line-height:0}
+  .t-minimal .item{border-left:2px solid color-mix(in srgb,var(--cvar) 35%, white);padding-left:14px}
+  .t-minimal .item-role{color:#111}
+  .t-minimal .chip{background:#f1f2f7;color:#333}
+  .t-minimal .initials,.t-minimal .avatar{width:88px;height:88px;border-radius:14px}
+  .t-minimal .initials{background:#111;color:#fff}
+
+  /* Template: Professional (top band + two col) */
+  .t-pro .band{background:#1f2733;color:#fff;padding:32px 44px;display:flex;align-items:center;gap:24px}
+  .t-pro .band .accent{position:absolute;left:0;top:0;height:8px;width:100%;background:var(--cvar)}
+  .t-pro .band .avatar,.t-pro .band .initials{width:104px;height:104px;border-radius:50%;border:3px solid var(--cvar)}
+  .t-pro .band .initials{background:var(--cvar)}
+  .t-pro .band .name{font-size:32px;font-weight:800}
+  .t-pro .band .role{color:var(--cvar);font-weight:700;font-size:15px;margin-top:2px}
+  .t-pro .band .contact-line{margin-top:10px;opacity:.9}
+  .t-pro .body{display:grid;grid-template-columns:2fr 1.05fr;gap:30px;padding:30px 44px}
+  .t-pro .sec-title{color:#1f2733}
+  .t-pro .sec-title::before{content:"";width:16px;height:4px;background:var(--cvar);border-radius:2px}
+  .t-pro .chip{background:#eef0f6;color:#333}
+  .t-pro .barfill{background:var(--cvar)}
+
+  /* Template: Gradient */
+  .t-gradient .head{background:linear-gradient(135deg,var(--cvar),var(--cvar2));color:#fff;padding:34px 42px;border-radius:0 0 36px 36px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .t-gradient .head .name{font-size:34px;font-weight:800}
+  .t-gradient .head .role{opacity:.94;font-weight:600;margin-top:3px;font-size:16px}
+  .t-gradient .head .contact-line{margin-top:12px}
+  .t-gradient .head .avatar,.t-gradient .head .initials{width:122px;height:122px;border-radius:50%;border:4px solid rgba(255,255,255,.6)}
+  .t-gradient .head .initials{background:rgba(255,255,255,.22)}
+  .t-gradient .body{display:grid;grid-template-columns:1.6fr 1fr;gap:30px;padding:28px 42px}
+  .t-gradient .sec-title{color:var(--cvar);border-left:5px solid var(--cvar);padding-left:11px}
+  .t-gradient .chip{background:color-mix(in srgb,var(--cvar) 12%, white);color:var(--cvar)}
+  .t-gradient .barfill{background:linear-gradient(90deg,var(--cvar),var(--cvar2))}
+
+  /* Template: Dark */
+  .t-dark{background:#1b1e2b;color:#e7e9f2}
+  .t-dark .head{padding:36px 44px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:24px;align-items:center}
+  .t-dark .head .name{font-size:34px;font-weight:800;color:#fff}
+  .t-dark .head .role{color:var(--cvar);font-weight:700;margin-top:3px;font-size:16px}
+  .t-dark .head .contact-line{margin-top:12px;color:#b9bdce}
+  .t-dark .head .avatar,.t-dark .head .initials{width:112px;height:112px;border-radius:18px;border:3px solid var(--cvar)}
+  .t-dark .head .initials{background:var(--cvar);color:#fff}
+  .t-dark .body{display:grid;grid-template-columns:1.7fr 1fr;gap:32px;padding:28px 44px}
+  .t-dark .sec-title{color:#fff}
+  .t-dark .sec-title::before{content:"";width:9px;height:22px;background:var(--cvar);border-radius:3px}
+  .t-dark .item-role{color:#fff}
+  .t-dark .item-org{color:#aeb3c6}
+  .t-dark .item-date{color:#8a8fa5}
+  .t-dark .item-desc,.t-dark ul.bullets li{color:#c8ccdb}
+  .t-dark .chip{background:rgba(255,255,255,.08);color:#e7e9f2;border:1px solid rgba(255,255,255,.14)}
+  .t-dark .bartrack{background:rgba(255,255,255,.12)}
+  .t-dark .barfill{background:var(--cvar)}
+  .t-dark .barskill .bt{color:#e7e9f2}
+
+  /* Template: Timeline */
+  .t-timeline{padding:44px 50px}
+  .t-timeline .tl-photo{position:absolute;top:44px;right:50px}
+  .t-timeline .tl-photo .avatar{width:98px;height:98px;border-radius:50%;border:4px solid color-mix(in srgb,var(--cvar) 25%, white)}
+  .t-timeline .head{margin-bottom:20px;padding-right:120px}
+  .t-timeline .head .name{font-size:34px;font-weight:800}
+  .t-timeline .head .role{color:var(--cvar);font-weight:700;font-size:16px;margin-top:2px}
+  .t-timeline .head .contact-line{margin-top:10px;color:#555}
+  .t-timeline .sec-title{color:var(--cvar);font-size:15px}
+  .t-timeline .timeline{position:relative;padding-left:26px;margin-left:6px;border-left:2px solid color-mix(in srgb,var(--cvar) 30%, white)}
+  .t-timeline .timeline .item{position:relative}
+  .t-timeline .timeline .item::before{content:"";position:absolute;left:-33px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--cvar);box-shadow:0 0 0 3px #fff}
+  .t-timeline .chip{background:color-mix(in srgb,var(--cvar) 12%, white);color:var(--cvar)}
+
+  /* Template: Elegant */
+  .t-elegant{padding:42px 50px}
+  .t-elegant .head{text-align:center}
+  .t-elegant .head .name{font-family:'Playfair Display',Georgia,serif;font-size:40px;font-weight:700;letter-spacing:1px}
+  body.lang-km .t-elegant .head .name{font-family:'Moul','Kantumruy Pro',serif;font-size:29px}
+  .t-elegant .head .role{letter-spacing:4px;text-transform:uppercase;font-size:12px;color:var(--cvar);font-weight:600;margin-top:7px}
+  .t-elegant .contact-line{justify-content:center;color:#555}
+  .t-elegant .rule{height:1px;background:var(--cvar);margin:18px 0;position:relative}
+  .t-elegant .rule::after{content:"◆";position:absolute;left:50%;top:-12px;transform:translateX(-50%);color:var(--cvar);background:#fff;padding:0 8px;font-size:12px}
+  .t-elegant .sec-title{font-family:'Playfair Display',Georgia,serif;letter-spacing:2px;color:var(--cvar);justify-content:center}
+  body.lang-km .t-elegant .sec-title{font-family:'Moul','Kantumruy Pro',serif;font-size:13px}
+  .t-elegant .chip{border:1px solid var(--cvar);color:var(--cvar);background:#fff;border-radius:3px}
+  .t-elegant .item{border-bottom:1px dotted color-mix(in srgb,var(--cvar) 30%, white);padding-bottom:10px}
+
+  /* Template: Infographic (ring) */
+  .t-ring .head{padding:30px 44px;display:flex;gap:22px;align-items:center;border-bottom:3px solid var(--cvar)}
+  .t-ring .head .name{font-size:32px;font-weight:800}
+  .t-ring .head .role{color:var(--cvar);font-weight:700;margin-top:2px;font-size:16px}
+  .t-ring .head .contact-line{margin-top:10px;color:#555}
+  .t-ring .head .avatar,.t-ring .head .initials{width:104px;height:104px;border-radius:50%;border:3px solid var(--cvar)}
+  .t-ring .head .initials{background:color-mix(in srgb,var(--cvar) 12%, white);color:var(--cvar)}
+  .t-ring .body{display:grid;grid-template-columns:1.7fr 1fr;gap:30px;padding:26px 44px}
+  .t-ring .sec-title{color:var(--cvar)}
+  .t-ring .chip{background:color-mix(in srgb,var(--cvar) 12%, white);color:var(--cvar)}
+  .rings{display:flex;flex-wrap:wrap;gap:14px 8px}
+  .ring{text-align:center;width:80px}
+  .ring-circle{width:66px;height:66px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;position:relative}
+  .ring-circle::before{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}
+  .ring-circle span{position:relative;font-size:12px;font-weight:800;color:#333}
+  .ring-name{font-size:11.5px;font-weight:600;color:#444;line-height:1.25}
+
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .upload-btn{display:inline-flex;align-items:center;gap:8px;background:#f2f3fb;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:700;font-size:13px;transition:.15s}
+  .upload-btn:hover{border-color:var(--accent);color:var(--accent-2)}
+  #photoInput{display:none}
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .topbar,.form-col,.preview-toolbar,.no-print{display:none!important}
+    .wrap{display:block;padding:0;margin:0;max-width:none}
+    .paper-stage{background:#fff;padding:0;overflow:visible;max-height:none;display:block}
+    .paper{box-shadow:none;transform:none!important;width:210mm;min-height:297mm}
+    .cv{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body class="lang-km">
+
+  <!-- ===== TOP BAR ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📄</span>
+      <span data-i18n="appTitle">CV Builder ខ្មែរ–អង់គ្លេស</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="lang-switch">
+      <button id="btnKm" class="active" onclick="setLang('km')">ខ្មែរ</button>
+      <button id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+    <button class="btn btn-ghost" onclick="resetAll()" data-i18n="reset">🗑 សម្អាត</button>
+    <button class="btn btn-white" onclick="window.print()" data-i18n="download">⬇ ទាញយក PDF</button>
+  </header>
+
+  <div class="wrap">
+    <!-- ===== LEFT: FORM ===== -->
+    <div class="form-col">
+
+      <!-- Templates -->
+      <section class="panel">
+        <div class="panel-head"><span class="ic">🎨</span><span data-i18n="chooseTemplate">ជ្រើសរើស Template</span></div>
+        <div class="panel-body">
+          <div class="tpl-grid" id="tplGrid"></div>
+          <div style="margin-top:16px">
+            <label data-i18n="accentColor">ពណ៌ថ្ម (Accent Color)</label>
+            <div class="swatches" id="swatches"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personal -->
+      <section class="panel">
+        <div class="panel-head"><span class="ic">👤</span><span data-i18n="personal">ព័ត៌មានផ្ទាល់ខ្លួន</span></div>
+        <div class="panel-body">
+          <div class="field">
+            <label data-i18n="photo">រូបថត (Photo)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <label class="upload-btn">📷 <span data-i18n="uploadPhoto">បង្ហោះរូប</span><input type="file" id="photoInput" accept="image/*" /></label>
+              <button type="button" class="upload-btn" onclick="openCrop()">🎯 <span data-i18n="adjust">កែ/កាត់រូប</span></button>
+              <button type="button" class="upload-btn" onclick="removePhoto()" data-i18n="removePhoto" style="color:#dc2626">🗑 ដករូបចេញ</button>
+            </div>
+            <div class="hint" data-i18n="photoHint">បើមិនបង្ហោះ នឹងបង្ហាញអក្សរកាត់ឈ្មោះជំនួសវិញ។</div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label data-i18n="fullName">ឈ្មោះពេញ</label><input data-k="fullName" /></div>
+            <div class="field"><label data-i18n="jobTitle">តួនាទី / មុខរបរ</label><input data-k="jobTitle" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label data-i18n="email">អ៊ីមែល</label><input data-k="email" /></div>
+            <div class="field"><label data-i18n="phone">ទូរស័ព្ទ</label><input data-k="phone" /></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label data-i18n="address">អាសយដ្ឋាន</label><input data-k="address" /></div>
+            <div class="field"><label data-i18n="website">គេហទំព័រ / LinkedIn</label><input data-k="website" /></div>
+          </div>
+          <div class="field"><label data-i18n="summary">សេចក្តីសង្ខេបអំពីខ្លួន</label>
+            <textarea data-k="summary" rows="4"></textarea></div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="panel">
+        <div class="panel-head"><span class="ic">💼</span><span data-i18n="experience">បទពិសោធន៍ការងារ</span></div>
+        <div class="panel-body">
+          <div id="expList"></div>
+          <button class="add-btn" onclick="addExp()">＋ <span data-i18n="addExp">បន្ថែមបទពិសោធន៍</span></button>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="panel">
+        <div class="panel-head"><span class="ic">🎓</span><span data-i18n="education">ការសិក្សា</span></div>
+        <div class="panel-body">
+          <div id="eduList"></div>
+          <button class="add-btn" onclick="addEdu()">＋ <span data-i18n="addEdu">បន្ថែមការសិក្សា</span></button>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="panel">
+        <div class="panel-head"><span class="ic">⚡</span><span data-i18n="skills">ជំនាញ</span></div>
+        <div class="panel-body">
+          <div id="skillList"></div>
+          <button class="add-btn" onclick="addSkill()">＋ <span data-i18n="addSkill">បន្ថែមជំនាញ</span></button>
+        </div>
+      </section>
+
+      <!-- Languages & extras -->
+      <section class="panel">
+        <div class="panel-head"><span class="ic">🌐</span><span data-i18n="langs">ភាសា & ផ្សេងៗ</span></div>
+        <div class="panel-body">
+          <div id="langList"></div>
+          <button class="add-btn" onclick="addLang()">＋ <span data-i18n="addLang">បន្ថែមភាសា</span></button>
+          <div class="field" style="margin-top:16px">
+            <label data-i18n="interests">ចំណាប់អារម្មណ៍ / ព័ត៌មានបន្ថែម</label>
+            <textarea data-k="interests" rows="3"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== RIGHT: PREVIEW ===== -->
+    <div class="preview-wrap">
+      <div class="preview-toolbar">
+        <span class="tag" data-i18n="livePreview">👁 មើលជាមុន (Live Preview)</span>
+        <div style="flex:1"></div>
+        <div class="zoom-group no-print">
+          <button onclick="zoom(-10)">−</button>
+          <span id="zoomLbl">100%</span>
+          <button onclick="zoom(10)">＋</button>
+        </div>
+        <button class="btn btn-white no-print" style="background:var(--accent);color:#fff" onclick="window.print()" data-i18n="download2">⬇ PDF / Print</button>
+      </div>
+      <div class="paper-stage">
+        <div class="paper" id="paper"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CROP MODAL ===== -->
+  <div id="cropModal" class="modal no-print">
+    <div class="modal-box">
+      <div class="modal-head">🎯 <span data-i18n="adjustPhoto">កែ/កាត់រូបថត</span></div>
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImg" alt="" />
+      </div>
+      <label data-i18n="zoom">ពង្រីក / បង្រួម (Zoom)</label>
+      <input type="range" id="zoomRange" min="1" max="3" step="0.01" value="1" />
+      <div class="hint" data-i18n="cropHint">👆 អូសរូបដើម្បីផ្លាស់ទី · ប្រើ slider ដើម្បីពង្រីក/បង្រួម</div>
+      <div class="modal-actions">
+        <button class="btn ghost2" onclick="resetCrop()" data-i18n="resetCrop">↺ កំណត់ឡើងវិញ</button>
+        <div style="flex:1"></div>
+        <button class="btn cancel" onclick="closeCrop()" data-i18n="cancel">បោះបង់</button>
+        <button class="btn apply" onclick="applyCrop()" data-i18n="apply">✓ អនុវត្ត</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   i18n
+============================================================ */
+const I18N = {
+  km:{
+    appTitle:"CV Builder ខ្មែរ–អង់គ្លេស", reset:"🗑 សម្អាត", download:"⬇ ទាញយក PDF",
+    chooseTemplate:"ជ្រើសរើស Template", accentColor:"ពណ៌ថ្ម (Accent Color)",
+    personal:"ព័ត៌មានផ្ទាល់ខ្លួន", photo:"រូបថត (Photo)", uploadPhoto:"បង្ហោះរូប",
+    photoHint:"បើមិនបង្ហោះ នឹងបង្ហាញអក្សរកាត់ឈ្មោះជំនួសវិញ។",
+    fullName:"ឈ្មោះពេញ", jobTitle:"តួនាទី / មុខរបរ", email:"អ៊ីមែល", phone:"ទូរស័ព្ទ",
+    address:"អាសយដ្ឋាន", website:"គេហទំព័រ / LinkedIn", summary:"សេចក្តីសង្ខេបអំពីខ្លួន",
+    experience:"បទពិសោធន៍ការងារ", addExp:"បន្ថែមបទពិសោធន៍",
+    education:"ការសិក្សា", addEdu:"បន្ថែមការសិក្សា",
+    skills:"ជំនាញ", addSkill:"បន្ថែមជំនាញ",
+    langs:"ភាសា & ផ្សេងៗ", addLang:"បន្ថែមភាសា", interests:"ចំណាប់អារម្មណ៍ / ព័ត៌មានបន្ថែម",
+    livePreview:"👁 មើលជាមុន (Live Preview)", download2:"⬇ PDF / Print",
+    // field placeholders inside items
+    company:"ក្រុមហ៊ុន / អង្គភាព", role:"តួនាទី", date:"កាលបរិច្ឆេទ (ឧ. 2021–បច្ចុប្បន្ន)", desc:"ការពិពណ៌នា / សមិទ្ធផល",
+    school:"សាលា / សាកលវិទ្យាល័យ", degree:"កម្រិតវិញ្ញាបនបត្រ / ជំនាញ",
+    skillName:"ឈ្មោះជំនាញ", level:"កម្រិត (%)",
+    langName:"ភាសា", langLevel:"កម្រិត (ឧ. កាស្ទុះ / ល្អ)",
+    // CV section headings
+    sec_summary:"សេចក្តីសង្ខេប", sec_exp:"បទពិសោធន៍ការងារ", sec_edu:"ការសិក្សា",
+    sec_skills:"ជំនាញ", sec_langs:"ភាសា", sec_interests:"ចំណាប់អារម្មណ៍", sec_contact:"ទំនាក់ទំនង",
+    adjust:"កែ/កាត់រូប", removePhoto:"🗑 ដករូបចេញ", adjustPhoto:"កែ/កាត់រូបថត",
+    zoom:"ពង្រីក / បង្រួម (Zoom)", cropHint:"👆 អូសរូបដើម្បីផ្លាស់ទី · ប្រើ slider ដើម្បីពង្រីក/បង្រួម",
+    resetCrop:"↺ កំណត់ឡើងវិញ", cancel:"បោះបង់", apply:"✓ អនុវត្ត", noPhoto:"សូមបង្ហោះរូបជាមុនសិន។",
+  },
+  en:{
+    appTitle:"Khmer–English CV Builder", reset:"🗑 Reset", download:"⬇ Download PDF",
+    chooseTemplate:"Choose a Template", accentColor:"Accent Color",
+    personal:"Personal Information", photo:"Photo", uploadPhoto:"Upload photo",
+    photoHint:"If no photo is uploaded, your initials will be shown instead.",
+    fullName:"Full name", jobTitle:"Job title", email:"Email", phone:"Phone",
+    address:"Address", website:"Website / LinkedIn", summary:"Professional summary",
+    experience:"Work Experience", addExp:"Add experience",
+    education:"Education", addEdu:"Add education",
+    skills:"Skills", addSkill:"Add skill",
+    langs:"Languages & More", addLang:"Add language", interests:"Interests / Additional info",
+    livePreview:"👁 Live Preview", download2:"⬇ PDF / Print",
+    company:"Company / Organization", role:"Role", date:"Date (e.g. 2021–Present)", desc:"Description / Achievements",
+    school:"School / University", degree:"Degree / Field of study",
+    skillName:"Skill name", level:"Level (%)",
+    langName:"Language", langLevel:"Level (e.g. Fluent / Good)",
+    sec_summary:"Summary", sec_exp:"Work Experience", sec_edu:"Education",
+    sec_skills:"Skills", sec_langs:"Languages", sec_interests:"Interests", sec_contact:"Contact",
+    adjust:"Adjust / Crop", removePhoto:"🗑 Remove photo", adjustPhoto:"Adjust / Crop photo",
+    zoom:"Zoom", cropHint:"👆 Drag the photo to reposition · use the slider to zoom in/out",
+    resetCrop:"↺ Reset", cancel:"Cancel", apply:"✓ Apply", noPhoto:"Please upload a photo first.",
+  }
+};
+
+/* ============================================================
+   State
+============================================================ */
+let lang = localStorage.getItem('cv_lang') || 'km';
+let data = JSON.parse(localStorage.getItem('cv_data') || 'null') || {
+  fullName:"", jobTitle:"", email:"", phone:"", address:"", website:"", summary:"", interests:"",
+  photo:"", photoX:50, photoY:50, photoScale:1,
+  template:"modern", accent:"#6366f1",
+  exp:[{role:"",company:"",date:"",desc:""}],
+  edu:[{degree:"",school:"",date:"",desc:""}],
+  skills:[{name:"",level:80}],
+  langs:[{name:"",level:""}],
+};
+let zoomPct = 100;
+
+const TEMPLATES = [
+  {id:"modern", km:"ទំនើប", en:"Modern", color:"#6366f1"},
+  {id:"classic", km:"បុរាណ", en:"Classic", color:"#0f766e"},
+  {id:"creative", km:"ច្នៃប្រឌិត", en:"Creative", color:"#e11d48"},
+  {id:"minimal", km:"សាមញ្ញ", en:"Minimal", color:"#111827"},
+  {id:"pro", km:"អាជីព", en:"Professional", color:"#1d4ed8"},
+  {id:"gradient", km:"ពណ៌បញ្ចូលគ្នា", en:"Gradient", color:"#8b5cf6"},
+  {id:"dark", km:"ងងឹតប្រណីត", en:"Dark", color:"#f59e0b"},
+  {id:"timeline", km:"បន្ទាត់ពេលវេលា", en:"Timeline", color:"#0ea5e9"},
+  {id:"elegant", km:"ស្រស់ស្អាត", en:"Elegant", color:"#b45309"},
+  {id:"ring", km:"ក្រាហ្វិក", en:"Infographic", color:"#db2777"},
+];
+const COLORS = ["#6366f1","#4338ca","#0f766e","#0ea5e9","#e11d48","#ea580c","#16a34a","#7c3aed","#111827","#b45309"];
+
+/* ============================================================
+   Helpers
+============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => (s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function t(key){ return I18N[lang][key] ?? key; }
+function save(){ localStorage.setItem('cv_data', JSON.stringify(data)); localStorage.setItem('cv_lang', lang); }
+
+function initials(name){
+  if(!name) return "?";
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0]||"") + (parts[1]?parts[1][0]:"");
+}
+function photoHTML(cls){
+  if(data.photo){
+    const x=data.photoX??50, y=data.photoY??50, s=data.photoScale??1;
+    return `<div class="avatar ${cls||''}"><img class="avatar-img" src="${data.photo}" style="object-position:${x}% ${y}%;transform:scale(${s})" alt=""></div>`;
+  }
+  return `<div class="initials ${cls||''}">${esc(initials(data.fullName).toUpperCase())}</div>`;
+}
+function contactItems(){
+  const arr=[];
+  if(data.email) arr.push("✉ "+esc(data.email));
+  if(data.phone) arr.push("☎ "+esc(data.phone));
+  if(data.address) arr.push("📍 "+esc(data.address));
+  if(data.website) arr.push("🔗 "+esc(data.website));
+  return arr;
+}
+function bullets(text){
+  if(!text) return "";
+  const lines = text.split(/\n/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length>1) return `<ul class="bullets">${lines.map(l=>`<li>${esc(l.replace(/^[-•*]\s*/,''))}</li>`).join("")}</ul>`;
+  return `<div class="item-desc">${esc(text)}</div>`;
+}
+function bar(name, level){
+  return `<div class="barskill"><div class="bt"><span>${esc(name)}</span><span>${level}%</span></div>
+    <div class="bartrack"><div class="barfill" style="width:${level}%"></div></div></div>`;
+}
+
+/* ============================================================
+   Template thumbnails (SVG)
+============================================================ */
+function thumbSVG(id,c){
+  const light="#e9ebf5";
+  const common = `
+    <rect x="0" y="0" width="120" height="118" fill="#fff"/>`;
+  const map = {
+    modern:`${common}
+      <rect x="0" y="0" width="42" height="118" fill="${c}"/>
+      <circle cx="21" cy="24" r="11" fill="rgba(255,255,255,.6)"/>
+      <rect x="8" y="44" width="26" height="4" rx="2" fill="rgba(255,255,255,.7)"/>
+      <rect x="8" y="52" width="26" height="4" rx="2" fill="rgba(255,255,255,.5)"/>
+      <rect x="8" y="60" width="26" height="4" rx="2" fill="rgba(255,255,255,.5)"/>
+      <rect x="52" y="14" width="46" height="8" rx="2" fill="${c}"/>
+      <rect x="52" y="26" width="34" height="5" rx="2" fill="${light}"/>
+      <rect x="52" y="44" width="58" height="5" rx="2" fill="${light}"/>
+      <rect x="52" y="53" width="50" height="5" rx="2" fill="${light}"/>
+      <rect x="52" y="66" width="30" height="6" rx="2" fill="${c}"/>
+      <rect x="52" y="78" width="58" height="5" rx="2" fill="${light}"/>
+      <rect x="52" y="87" width="44" height="5" rx="2" fill="${light}"/>`,
+    classic:`${common}
+      <rect x="30" y="10" width="60" height="7" rx="1" fill="#222"/>
+      <rect x="40" y="21" width="40" height="4" rx="1" fill="${c}"/>
+      <line x1="14" y1="32" x2="106" y2="32" stroke="${c}" stroke-width="2"/>
+      <rect x="14" y="42" width="26" height="5" rx="1" fill="${c}"/>
+      <rect x="14" y="52" width="92" height="4" rx="1" fill="${light}"/>
+      <rect x="14" y="60" width="80" height="4" rx="1" fill="${light}"/>
+      <rect x="14" y="74" width="26" height="5" rx="1" fill="${c}"/>
+      <rect x="14" y="84" width="92" height="4" rx="1" fill="${light}"/>
+      <rect x="14" y="92" width="70" height="4" rx="1" fill="${light}"/>`,
+    creative:`${common}
+      <rect x="0" y="0" width="120" height="38" fill="${c}"/>
+      <rect x="10" y="9" width="20" height="20" rx="5" fill="rgba(255,255,255,.6)"/>
+      <rect x="36" y="12" width="52" height="7" rx="2" fill="#fff"/>
+      <rect x="36" y="23" width="36" height="5" rx="2" fill="rgba(255,255,255,.7)"/>
+      <rect x="10" y="48" width="30" height="5" rx="2" fill="${c}"/>
+      <rect x="10" y="58" width="56" height="4" rx="2" fill="${light}"/>
+      <rect x="10" y="66" width="50" height="4" rx="2" fill="${light}"/>
+      <rect x="78" y="48" width="32" height="38" rx="4" fill="#f4f5fb"/>
+      <rect x="84" y="56" width="20" height="4" rx="2" fill="${c}"/>
+      <rect x="84" y="64" width="20" height="4" rx="2" fill="${light}"/>
+      <rect x="84" y="72" width="16" height="4" rx="2" fill="${light}"/>`,
+    minimal:`${common}
+      <rect x="12" y="12" width="56" height="9" rx="1" fill="#111"/>
+      <rect x="12" y="24" width="30" height="5" rx="1" fill="${c}"/>
+      <line x1="12" y1="36" x2="108" y2="36" stroke="#111" stroke-width="2"/>
+      <rect x="12" y="46" width="3" height="20" fill="${c}"/>
+      <rect x="20" y="46" width="60" height="5" rx="1" fill="#333"/>
+      <rect x="20" y="55" width="80" height="4" rx="1" fill="${light}"/>
+      <rect x="12" y="76" width="3" height="20" fill="${c}"/>
+      <rect x="20" y="76" width="60" height="5" rx="1" fill="#333"/>
+      <rect x="20" y="85" width="80" height="4" rx="1" fill="${light}"/>`,
+    pro:`${common}
+      <rect x="0" y="0" width="120" height="36" fill="#1f2733"/>
+      <rect x="0" y="0" width="120" height="4" fill="${c}"/>
+      <circle cx="22" cy="18" r="10" fill="${c}"/>
+      <rect x="38" y="10" width="50" height="7" rx="2" fill="#fff"/>
+      <rect x="38" y="21" width="34" height="5" rx="2" fill="${c}"/>
+      <rect x="12" y="46" width="28" height="5" rx="2" fill="#1f2733"/>
+      <rect x="12" y="56" width="52" height="4" rx="2" fill="${light}"/>
+      <rect x="12" y="64" width="46" height="4" rx="2" fill="${light}"/>
+      <rect x="76" y="46" width="32" height="30" rx="3" fill="#f4f5fb"/>
+      <rect x="82" y="54" width="20" height="4" rx="2" fill="${c}"/>
+      <rect x="82" y="62" width="16" height="4" rx="2" fill="${light}"/>`,
+    gradient:`${common}
+      <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+      <rect x="0" y="0" width="120" height="40" rx="0" fill="url(#gg)"/>
+      <rect x="0" y="30" width="120" height="16" rx="8" fill="#fff"/>
+      <rect x="12" y="10" width="46" height="8" rx="2" fill="#fff"/>
+      <rect x="12" y="22" width="30" height="5" rx="2" fill="rgba(255,255,255,.7)"/>
+      <circle cx="100" cy="18" r="12" fill="rgba(255,255,255,.6)"/>
+      <rect x="12" y="52" width="30" height="5" rx="2" fill="${c}"/>
+      <rect x="12" y="62" width="52" height="4" rx="2" fill="${light}"/>
+      <rect x="12" y="70" width="46" height="4" rx="2" fill="${light}"/>
+      <rect x="76" y="52" width="32" height="34" rx="4" fill="#f6f5fb"/>`,
+    dark:`${common}
+      <rect x="0" y="0" width="120" height="118" fill="#1b1e2b"/>
+      <rect x="10" y="12" width="24" height="24" rx="6" fill="${c}"/>
+      <rect x="42" y="14" width="50" height="7" rx="2" fill="#fff"/>
+      <rect x="42" y="25" width="32" height="5" rx="2" fill="${c}"/>
+      <rect x="10" y="50" width="4" height="18" fill="${c}"/>
+      <rect x="20" y="50" width="46" height="4" rx="2" fill="#c8ccdb"/>
+      <rect x="20" y="58" width="40" height="4" rx="2" fill="#5b6076"/>
+      <rect x="76" y="50" width="34" height="30" rx="4" fill="#262a3a"/>
+      <rect x="82" y="58" width="22" height="4" rx="2" fill="${c}"/>`,
+    timeline:`${common}
+      <rect x="14" y="12" width="56" height="9" rx="1" fill="#111"/>
+      <rect x="14" y="24" width="30" height="5" rx="1" fill="${c}"/>
+      <circle cx="104" cy="20" r="12" fill="${c}" opacity=".25"/>
+      <line x1="18" y1="44" x2="18" y2="104" stroke="${c}" stroke-width="2" opacity=".4"/>
+      <circle cx="18" cy="50" r="4" fill="${c}"/>
+      <rect x="30" y="46" width="60" height="5" rx="1" fill="#333"/>
+      <rect x="30" y="55" width="70" height="4" rx="1" fill="${light}"/>
+      <circle cx="18" cy="76" r="4" fill="${c}"/>
+      <rect x="30" y="72" width="60" height="5" rx="1" fill="#333"/>
+      <rect x="30" y="81" width="64" height="4" rx="1" fill="${light}"/>`,
+    elegant:`${common}
+      <rect x="30" y="12" width="60" height="8" rx="1" fill="#222"/>
+      <rect x="42" y="24" width="36" height="4" rx="1" fill="${c}"/>
+      <line x1="20" y1="36" x2="100" y2="36" stroke="${c}" stroke-width="1"/>
+      <rect x="56" y="33" width="8" height="6" fill="#fff"/>
+      <rect x="40" y="46" width="40" height="5" rx="1" fill="${c}"/>
+      <rect x="24" y="56" width="72" height="4" rx="1" fill="${light}"/>
+      <rect x="30" y="64" width="60" height="4" rx="1" fill="${light}"/>
+      <line x1="20" y1="76" x2="100" y2="76" stroke="${c}" stroke-width="1"/>
+      <rect x="24" y="84" width="72" height="4" rx="1" fill="${light}"/>
+      <rect x="34" y="92" width="52" height="4" rx="1" fill="${light}"/>`,
+    ring:`${common}
+      <rect x="0" y="0" width="120" height="34" fill="#fff"/>
+      <line x1="0" y1="34" x2="120" y2="34" stroke="${c}" stroke-width="3"/>
+      <circle cx="20" cy="17" r="11" fill="${c}" opacity=".2"/>
+      <rect x="38" y="10" width="46" height="7" rx="2" fill="#222"/>
+      <rect x="38" y="21" width="30" height="4" rx="2" fill="${c}"/>
+      <rect x="10" y="46" width="30" height="5" rx="2" fill="${c}"/>
+      <rect x="10" y="56" width="52" height="4" rx="2" fill="${light}"/>
+      <rect x="10" y="64" width="46" height="4" rx="2" fill="${light}"/>
+      <circle cx="86" cy="56" r="10" fill="none" stroke="${c}" stroke-width="4"/>
+      <circle cx="108" cy="56" r="10" fill="none" stroke="${c}" stroke-width="4" opacity=".5"/>
+      <circle cx="86" cy="82" r="10" fill="none" stroke="${c}" stroke-width="4" opacity=".7"/>`,
+  };
+  return `<svg class="tpl-thumb" viewBox="0 0 120 118" xmlns="http://www.w3.org/2000/svg">${map[id]}</svg>`;
+}
+
+/* ============================================================
+   Build UI: templates + swatches
+============================================================ */
+function renderTplGrid(){
+  const g = $("#tplGrid"); g.innerHTML="";
+  TEMPLATES.forEach(tp=>{
+    const el=document.createElement("div");
+    el.className="tpl-card"+(data.template===tp.id?" active":"");
+    el.innerHTML = thumbSVG(tp.id, tp.color) + `<div class="tpl-name">${lang==='km'?tp.km:tp.en}</div>`;
+    el.onclick=()=>{ data.template=tp.id; save(); renderTplGrid(); renderCV(); };
+    g.appendChild(el);
+  });
+}
+function renderSwatches(){
+  const s=$("#swatches"); s.innerHTML="";
+  COLORS.forEach(c=>{
+    const el=document.createElement("div");
+    el.className="swatch"+(data.accent===c?" active":"");
+    el.style.background=c;
+    el.onclick=()=>{ data.accent=c; save(); renderSwatches(); renderCV(); };
+    s.appendChild(el);
+  });
+}
+
+/* ============================================================
+   Dynamic lists
+============================================================ */
+function fieldHTML(label, val, oninput, attrs=""){
+  return `<div class="field"><label>${label}</label><input value="${esc(val)}" ${attrs} oninput="${oninput}" /></div>`;
+}
+function renderExp(){
+  const box=$("#expList"); box.innerHTML="";
+  data.exp.forEach((e,i)=>{
+    const d=document.createElement("div"); d.className="row-item";
+    d.innerHTML=`<button class="del" onclick="delItem('exp',${i})">×</button>
+      ${fieldHTML(t('role'), e.role, `upd('exp',${i},'role',this.value)`)}
+      ${fieldHTML(t('company'), e.company, `upd('exp',${i},'company',this.value)`)}
+      ${fieldHTML(t('date'), e.date, `upd('exp',${i},'date',this.value)`)}
+      <div class="field"><label>${t('desc')}</label><textarea oninput="upd('exp',${i},'desc',this.value)">${esc(e.desc)}</textarea></div>`;
+    box.appendChild(d);
+  });
+}
+function renderEdu(){
+  const box=$("#eduList"); box.innerHTML="";
+  data.edu.forEach((e,i)=>{
+    const d=document.createElement("div"); d.className="row-item";
+    d.innerHTML=`<button class="del" onclick="delItem('edu',${i})">×</button>
+      ${fieldHTML(t('degree'), e.degree, `upd('edu',${i},'degree',this.value)`)}
+      ${fieldHTML(t('school'), e.school, `upd('edu',${i},'school',this.value)`)}
+      ${fieldHTML(t('date'), e.date, `upd('edu',${i},'date',this.value)`)}
+      <div class="field"><label>${t('desc')}</label><textarea oninput="upd('edu',${i},'desc',this.value)">${esc(e.desc)}</textarea></div>`;
+    box.appendChild(d);
+  });
+}
+function renderSkills(){
+  const box=$("#skillList"); box.innerHTML="";
+  data.skills.forEach((s,i)=>{
+    const d=document.createElement("div"); d.className="row-item";
+    d.innerHTML=`<button class="del" onclick="delItem('skills',${i})">×</button>
+      <div class="grid2">
+      ${fieldHTML(t('skillName'), s.name, `upd('skills',${i},'name',this.value)`)}
+      <div class="field"><label>${t('level')}</label><input type="number" min="0" max="100" value="${s.level}" oninput="upd('skills',${i},'level',Math.max(0,Math.min(100,this.value|0)))" /></div>
+      </div>`;
+    box.appendChild(d);
+  });
+}
+function renderLangs(){
+  const box=$("#langList"); box.innerHTML="";
+  data.langs.forEach((l,i)=>{
+    const d=document.createElement("div"); d.className="row-item";
+    d.innerHTML=`<button class="del" onclick="delItem('langs',${i})">×</button>
+      <div class="grid2">
+      ${fieldHTML(t('langName'), l.name, `upd('langs',${i},'name',this.value)`)}
+      ${fieldHTML(t('langLevel'), l.level, `upd('langs',${i},'level',this.value)`)}
+      </div>`;
+    box.appendChild(d);
+  });
+}
+function addExp(){ data.exp.push({role:"",company:"",date:"",desc:""}); save(); renderExp(); }
+function addEdu(){ data.edu.push({degree:"",school:"",date:"",desc:""}); save(); renderEdu(); }
+function addSkill(){ data.skills.push({name:"",level:80}); save(); renderSkills(); }
+function addLang(){ data.langs.push({name:"",level:""}); save(); renderLangs(); }
+function delItem(key,i){ data[key].splice(i,1); save(); ({exp:renderExp,edu:renderEdu,skills:renderSkills,langs:renderLangs})[key](); renderCV(); }
+function upd(key,i,field,val){ data[key][i][field]=val; save(); renderCV(); }
+
+/* bind simple fields */
+document.querySelectorAll('[data-k]').forEach(inp=>{
+  const k=inp.dataset.k; inp.value=data[k]||"";
+  inp.addEventListener('input',()=>{ data[k]=inp.value; save(); renderCV(); });
+});
+$("#photoInput").addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{
+    data.photo=r.result; data.photoX=50; data.photoY=50; data.photoScale=1;
+    save(); renderCV(); openCrop();
+  };
+  r.readAsDataURL(f);
+  e.target.value=""; // allow re-uploading same file
+});
+
+/* ---------- Photo crop modal ---------- */
+let crop={x:50,y:50,s:1,dragging:false,sx:0,sy:0,bx:0,by:0};
+const cropStage=()=>$("#cropStage"), cropImg=()=>$("#cropImg"), zoomRange=()=>$("#zoomRange");
+function applyCropStyle(){
+  const img=cropImg();
+  img.style.objectPosition=`${crop.x}% ${crop.y}%`;
+  img.style.transform=`scale(${crop.s})`;
+}
+function openCrop(){
+  if(!data.photo){ alert(t('noPhoto')); return; }
+  crop.x=data.photoX??50; crop.y=data.photoY??50; crop.s=data.photoScale??1;
+  cropImg().src=data.photo;
+  zoomRange().value=crop.s;
+  applyCropStyle();
+  $("#cropModal").classList.add('open');
+}
+function closeCrop(){ $("#cropModal").classList.remove('open'); }
+function applyCrop(){
+  data.photoX=Math.round(crop.x); data.photoY=Math.round(crop.y); data.photoScale=+crop.s.toFixed(2);
+  save(); renderCV(); closeCrop();
+}
+function resetCrop(){ crop.x=50; crop.y=50; crop.s=1; zoomRange().value=1; applyCropStyle(); }
+function removePhoto(){ data.photo=""; data.photoX=50; data.photoY=50; data.photoScale=1; save(); renderCV(); }
+
+// drag to reposition
+cropStage().addEventListener('pointerdown',e=>{
+  crop.dragging=true; crop.sx=e.clientX; crop.sy=e.clientY; crop.bx=crop.x; crop.by=crop.y;
+  cropStage().setPointerCapture(e.pointerId);
+});
+cropStage().addEventListener('pointermove',e=>{
+  if(!crop.dragging) return;
+  const dx=e.clientX-crop.sx, dy=e.clientY-crop.sy;
+  // dragging image right reveals its left side -> object-position decreases
+  crop.x=Math.max(0,Math.min(100, crop.bx - dx*0.45));
+  crop.y=Math.max(0,Math.min(100, crop.by - dy*0.45));
+  applyCropStyle();
+});
+['pointerup','pointercancel'].forEach(ev=>cropStage().addEventListener(ev,()=>crop.dragging=false));
+zoomRange().addEventListener('input',e=>{ crop.s=+e.target.value; applyCropStyle(); });
+$("#cropModal").addEventListener('click',e=>{ if(e.target.id==='cropModal') closeCrop(); });
+
+/* ============================================================
+   CV rendering per template
+============================================================ */
+function cvData(){
+  return {
+    name: data.fullName || (lang==='km'?"ឈ្មោះរបស់អ្នក":"Your Name"),
+    role: data.jobTitle || (lang==='km'?"តួនាទីរបស់អ្នក":"Your Job Title"),
+  };
+}
+function expHTML(){
+  return data.exp.filter(e=>e.role||e.company||e.desc).map(e=>`
+    <div class="item">
+      <div class="item-head">
+        <div><span class="item-role">${esc(e.role)}</span>${e.company?` · <span class="item-org">${esc(e.company)}</span>`:''}</div>
+        ${e.date?`<span class="item-date">${esc(e.date)}</span>`:''}
+      </div>
+      ${bullets(e.desc)}
+    </div>`).join("");
+}
+function eduHTML(){
+  return data.edu.filter(e=>e.degree||e.school||e.desc).map(e=>`
+    <div class="item">
+      <div class="item-head">
+        <div><span class="item-role">${esc(e.degree)}</span>${e.school?` · <span class="item-org">${esc(e.school)}</span>`:''}</div>
+        ${e.date?`<span class="item-date">${esc(e.date)}</span>`:''}
+      </div>
+      ${bullets(e.desc)}
+    </div>`).join("");
+}
+function skillBars(){ return data.skills.filter(s=>s.name).map(s=>bar(s.name,s.level)).join(""); }
+function skillChips(){ return data.skills.filter(s=>s.name).map(s=>`<span class="chip">${esc(s.name)}</span>`).join(""); }
+function skillRings(){
+  return `<div class="rings">${data.skills.filter(s=>s.name).map(s=>`
+    <div class="ring">
+      <div class="ring-circle" style="background:conic-gradient(var(--cvar) ${(s.level||0)*3.6}deg, rgba(0,0,0,.10) 0deg)"><span>${s.level||0}%</span></div>
+      <div class="ring-name">${esc(s.name)}</div>
+    </div>`).join("")}</div>`;
+}
+function langChips(){ return data.langs.filter(l=>l.name).map(l=>`<span class="chip">${esc(l.name)}${l.level?` · ${esc(l.level)}`:''}</span>`).join(""); }
+function contactHTML(sep){ return `<div class="contact-line">${contactItems().map(c=>`<span>${c}</span>`).join("")}</div>`; }
+
+function renderCV(){
+  const {name,role}=cvData();
+  const C=data.accent;
+  const sty=`--cvar:${C};--cvar2:color-mix(in srgb, ${C} 55%, #ec4899)`;
+  let html="";
+
+  if(data.template==="modern"){
+    html=`<div class="cv t-modern" style="${sty}">
+      <aside class="side">
+        <div class="photo-wrap">${photoHTML()}</div>
+        <h2>${t('sec_contact')}</h2>
+        ${contactHTML()}
+        ${data.skills.some(s=>s.name)?`<h2>${t('sec_skills')}</h2>${skillBars()}`:''}
+        ${data.langs.some(l=>l.name)?`<h2>${t('sec_langs')}</h2><div class="chips">${langChips()}</div>`:''}
+        ${data.interests?`<h2>${t('sec_interests')}</h2><div style="font-size:12.5px;white-space:pre-line">${esc(data.interests)}</div>`:''}
+      </aside>
+      <main class="main">
+        <div class="name">${esc(name)}</div>
+        <div class="role">${esc(role)}</div>
+        ${data.summary?`<div class="sec" style="margin-top:20px"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+        ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+        ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+      </main>
+    </div>`;
+  }
+  else if(data.template==="classic"){
+    html=`<div class="cv t-classic" style="${sty}">
+      <div class="head">
+        ${data.photo||data.fullName?`<div class="photo-wrap">${photoHTML()}</div>`:''}
+        <div class="name">${esc(name)}</div>
+        <div class="role">${esc(role)}</div>
+        ${contactHTML()}
+      </div>
+      ${data.summary?`<div class="sec"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+      ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+      ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+      ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div><div class="chips">${skillChips()}</div></div>`:''}
+      ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+      ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line">${esc(data.interests)}</div></div>`:''}
+    </div>`;
+  }
+  else if(data.template==="creative"){
+    html=`<div class="cv t-creative" style="${sty}">
+      <div class="head">
+        <div class="photo-wrap">${photoHTML()}</div>
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="role">${esc(role)}</div>
+          ${contactHTML()}
+        </div>
+      </div>
+      <div class="body">
+        <div class="col">
+          ${data.summary?`<div class="sec"><div class="sec-title"><span class="num">1</span>${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+          ${expHTML()?`<div class="sec"><div class="sec-title"><span class="num">2</span>${t('sec_exp')}</div>${expHTML()}</div>`:''}
+          ${eduHTML()?`<div class="sec"><div class="sec-title"><span class="num">3</span>${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+        </div>
+        <div class="col right">
+          ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div>${skillBars()}</div>`:''}
+          ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+          ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line;font-size:12.5px">${esc(data.interests)}</div></div>`:''}
+        </div>
+      </div>
+    </div>`;
+  }
+  else if(data.template==="minimal"){
+    html=`<div class="cv t-minimal" style="${sty}">
+      <div class="head">
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="role">${esc(role)}</div>
+        </div>
+        <div>${contactHTML()}</div>
+      </div>
+      ${data.summary?`<div class="sec"><div class="sec-title"><span class="dot">●</span> ${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+      ${expHTML()?`<div class="sec"><div class="sec-title"><span class="dot">●</span> ${t('sec_exp')}</div>${expHTML()}</div>`:''}
+      ${eduHTML()?`<div class="sec"><div class="sec-title"><span class="dot">●</span> ${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+      ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title"><span class="dot">●</span> ${t('sec_skills')}</div><div class="chips">${skillChips()}</div></div>`:''}
+      ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title"><span class="dot">●</span> ${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+      ${data.interests?`<div class="sec"><div class="sec-title"><span class="dot">●</span> ${t('sec_interests')}</div><div style="white-space:pre-line">${esc(data.interests)}</div></div>`:''}
+    </div>`;
+  }
+  else if(data.template==="pro"){
+    html=`<div class="cv t-pro" style="${sty}">
+      <div class="band">
+        <span class="accent"></span>
+        <div class="photo-wrap">${photoHTML()}</div>
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="role">${esc(role)}</div>
+          ${contactHTML()}
+        </div>
+      </div>
+      <div class="body">
+        <div>
+          ${data.summary?`<div class="sec"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+          ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+        </div>
+        <div>
+          ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+          ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div>${skillBars()}</div>`:''}
+          ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+          ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line;font-size:12.5px">${esc(data.interests)}</div></div>`:''}
+        </div>
+      </div>
+    </div>`;
+  }
+  else if(data.template==="gradient"){
+    html=`<div class="cv t-gradient" style="${sty}">
+      <div class="head">
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="role">${esc(role)}</div>
+          ${contactHTML()}
+        </div>
+        <div class="photo-wrap">${photoHTML()}</div>
+      </div>
+      <div class="body">
+        <div>
+          ${data.summary?`<div class="sec"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+          ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+          ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+        </div>
+        <div>
+          ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div>${skillBars()}</div>`:''}
+          ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+          ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line;font-size:12.5px">${esc(data.interests)}</div></div>`:''}
+        </div>
+      </div>
+    </div>`;
+  }
+  else if(data.template==="dark"){
+    html=`<div class="cv t-dark" style="${sty}">
+      <div class="head">
+        <div class="photo-wrap">${photoHTML()}</div>
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="role">${esc(role)}</div>
+          ${contactHTML()}
+        </div>
+      </div>
+      <div class="body">
+        <div>
+          ${data.summary?`<div class="sec"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+          ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+        </div>
+        <div>
+          ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+          ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div>${skillBars()}</div>`:''}
+          ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+          ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line;font-size:12.5px">${esc(data.interests)}</div></div>`:''}
+        </div>
+      </div>
+    </div>`;
+  }
+  else if(data.template==="timeline"){
+    html=`<div class="cv t-timeline" style="${sty}">
+      ${data.photo?`<div class="photo-wrap tl-photo">${photoHTML()}</div>`:''}
+      <div class="head">
+        <div class="name">${esc(name)}</div>
+        <div class="role">${esc(role)}</div>
+        ${contactHTML()}
+      </div>
+      ${data.summary?`<div class="sec"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+      ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div><div class="timeline">${expHTML()}</div></div>`:''}
+      ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div><div class="timeline">${eduHTML()}</div></div>`:''}
+      ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div><div class="chips">${skillChips()}</div></div>`:''}
+      ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+      ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line">${esc(data.interests)}</div></div>`:''}
+    </div>`;
+  }
+  else if(data.template==="elegant"){
+    html=`<div class="cv t-elegant" style="${sty}">
+      <div class="head">
+        <div class="name">${esc(name)}</div>
+        <div class="role">${esc(role)}</div>
+      </div>
+      <div class="rule"></div>
+      ${contactHTML()}
+      ${data.summary?`<div class="sec" style="margin-top:18px"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line;text-align:center">${esc(data.summary)}</div></div>`:''}
+      <div class="rule"></div>
+      ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+      ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+      ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div><div class="chips" style="justify-content:center">${skillChips()}</div></div>`:''}
+      ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips" style="justify-content:center">${langChips()}</div></div>`:''}
+      ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line;text-align:center">${esc(data.interests)}</div></div>`:''}
+    </div>`;
+  }
+  else if(data.template==="ring"){
+    html=`<div class="cv t-ring" style="${sty}">
+      <div class="head">
+        <div class="photo-wrap">${photoHTML()}</div>
+        <div>
+          <div class="name">${esc(name)}</div>
+          <div class="role">${esc(role)}</div>
+          ${contactHTML()}
+        </div>
+      </div>
+      <div class="body">
+        <div>
+          ${data.summary?`<div class="sec"><div class="sec-title">${t('sec_summary')}</div><div style="white-space:pre-line">${esc(data.summary)}</div></div>`:''}
+          ${expHTML()?`<div class="sec"><div class="sec-title">${t('sec_exp')}</div>${expHTML()}</div>`:''}
+          ${eduHTML()?`<div class="sec"><div class="sec-title">${t('sec_edu')}</div>${eduHTML()}</div>`:''}
+        </div>
+        <div>
+          ${data.skills.some(s=>s.name)?`<div class="sec"><div class="sec-title">${t('sec_skills')}</div>${skillRings()}</div>`:''}
+          ${data.langs.some(l=>l.name)?`<div class="sec"><div class="sec-title">${t('sec_langs')}</div><div class="chips">${langChips()}</div></div>`:''}
+          ${data.interests?`<div class="sec"><div class="sec-title">${t('sec_interests')}</div><div style="white-space:pre-line;font-size:12.5px">${esc(data.interests)}</div></div>`:''}
+        </div>
+      </div>
+    </div>`;
+  }
+  $("#paper").innerHTML = html;
+}
+
+/* ============================================================
+   Language switch & i18n apply
+============================================================ */
+function applyI18n(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.body.classList.toggle('lang-km', lang==='km');
+  document.body.classList.toggle('lang-en', lang==='en');
+  document.documentElement.lang = lang;
+  $("#btnKm").classList.toggle('active', lang==='km');
+  $("#btnEn").classList.toggle('active', lang==='en');
+}
+function setLang(l){
+  lang=l; save(); applyI18n(); renderTplGrid(); renderExp(); renderEdu(); renderSkills(); renderLangs(); renderCV();
+}
+
+/* ============================================================
+   Zoom & reset
+============================================================ */
+function zoom(d){
+  zoomPct=Math.max(50,Math.min(140, zoomPct+d));
+  $("#paper").style.transform=`scale(${zoomPct/100})`;
+  $("#zoomLbl").textContent=zoomPct+"%";
+}
+function resetAll(){
+  const ok = confirm(lang==='km'?"តើអ្នកពិតជាចង់សម្អាតទិន្នន័យទាំងអស់មែនទេ?":"Clear all data?");
+  if(!ok) return;
+  localStorage.removeItem('cv_data');
+  location.reload();
+}
+
+/* ============================================================
+   Init
+============================================================ */
+applyI18n();
+renderTplGrid();
+renderSwatches();
+renderExp(); renderEdu(); renderSkills(); renderLangs();
+renderCV();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a1de92ce48d53dab',t:'MTc4NDUxNDkzNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
